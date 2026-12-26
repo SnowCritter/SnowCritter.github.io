@@ -28,15 +28,15 @@
         ] },
         { name: 'Eyes', groups: [
             { key: 'eyes', label: 'Style', crop: [46, 104, 90], options: [['plain', 'Plain'], ['nightshine', 'Nightshine'], ['mirror', 'Mirror']] },
-            { key: 'eyeColor', label: 'Color', note: 'Mirror eyes have no color of their own.', colors: [['#ffffff', 'White'], ['#8fd0f0', 'Ice'], ['#4f86d9', 'Blue'], ['#62b56b', 'Green'], ['#e2b93b', 'Gold'], ['#d9772f', 'Orange'], ['#a0653a', 'Brown'], ['#d14b4b', 'Red'], ['#a77be0', 'Violet']] }
+            { key: 'eyeColor', label: 'Color', colors: [['#ffffff', 'White'], ['#8fd0f0', 'Ice'], ['#4f86d9', 'Blue'], ['#62b56b', 'Green'], ['#e2b93b', 'Gold'], ['#d9772f', 'Orange'], ['#a0653a', 'Brown'], ['#d14b4b', 'Red'], ['#a77be0', 'Violet']] }
         ] },
         { name: 'Face', groups: [
             { key: 'nose', label: 'Nose', crop: [66, 140, 50], options: [['button', 'Button'], ['flat', 'Flat'], ['small', 'Small']] },
             { key: 'mouth', label: 'Mouth', crop: [72, 162, 50], options: [['satisfied', 'Satisfied'], ['annoyed', 'Annoyed'], ['small-open', 'Small open']] }
         ] },
         { name: 'Ears', groups: [
-            { key: 'animalEars', label: 'Animal ears', note: 'These match the hair color.', crop: [40, 14, 148], options: [['none', 'None'], ['cat', 'Cat'], ['raccoon', 'Raccoon']] },
-            { key: 'longEars', label: 'Long ears', note: 'These match the skin.', crop: [5, 50, 200], options: [['none', 'None'], ['drooping', 'Drooping'], ['pointed', 'Pointed'], ['swept', 'Swept']] }
+            { key: 'animalEars', label: 'Animal ears', crop: [40, 14, 148], options: [['none', 'None'], ['cat', 'Cat'], ['raccoon', 'Raccoon']] },
+            { key: 'longEars', label: 'Long ears', crop: [5, 50, 200], options: [['none', 'None'], ['drooping', 'Drooping'], ['pointed', 'Pointed'], ['swept', 'Swept']] }
         ] },
         { name: 'Horns', groups: [
             { key: 'horns', label: 'Style', crop: [0, 0, 220], options: [['none', 'None'], ['antlers', 'Antlers'], ['bull', 'Bull'], ['ibex', 'Ibex'], ['ram', 'Ram'], ['spiral', 'Spiral']] },
@@ -232,7 +232,7 @@
         input.type = 'color';
         input.addEventListener('input', function () { set(group.key, input.value.toLowerCase()); });
         label.appendChild(input);
-        label.appendChild(document.createTextNode(' Any color'));
+        label.appendChild(document.createTextNode(' Pick'));
         refreshers.push(function () { input.value = state[group.key]; });
         return label;
     }
@@ -283,11 +283,6 @@
             });
             if (group.colors) row.appendChild(customColor(group));
             set.appendChild(row);
-            if (group.note) {
-                var note = document.createElement('p');
-                note.textContent = group.note;
-                set.appendChild(note);
-            }
             panel.appendChild(set);
         });
         refreshers.forEach(function (fn) { fn(); });
