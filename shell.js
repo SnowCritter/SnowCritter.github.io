@@ -6,8 +6,22 @@
 
     var DEFAULT = '/center.html';
 
-    var initial = location.hash ? location.hash.slice(1) : DEFAULT;
-    if (initial && initial !== view.getAttribute('src')) {
+    // the hash comes from whoever wrote the link, so only frame this site's own
+    // pages; anything else (other sites, javascript:, the shell itself) gets DEFAULT
+    function safePage(raw) {
+        var fallback = location.origin + DEFAULT;
+        try {
+            var url = new URL(raw || DEFAULT, location.origin);
+            var ownSite = url.href.indexOf(location.origin + '/') === 0;
+            var isShell = /^\/+(index(\.html)?)?$/.test(url.pathname);
+            return ownSite && !isShell ? url.href : fallback;
+        } catch (e) {
+            return fallback;
+        }
+    }
+
+    var initial = safePage(location.hash.slice(1));
+    if (initial !== view.src) {
         view.src = initial;
     }
 

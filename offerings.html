@@ -7,5 +7,22 @@ active: offerings
 <hr>
 <h1>Offerings are still accumulating! Check back soon!</h1>
 <wbr>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/jDwfWpnRSWo?si=9DwT2neL3NB0Cz6n"></iframe>
+<iframe width="560" height="315" style="max-width:100%; height:auto; aspect-ratio:16/9; box-sizing:border-box;" src="https://www.youtube.com/embed/jDwfWpnRSWo?si=9DwT2neL3NB0Cz6n"></iframe>
+<noscript><p>The portrait maker needs JavaScript to put the pieces together.</p></noscript>
+<div id="portrait-maker" class="portrait-maker" hidden>
+    <div class="portrait-stage">
+        <canvas id="portrait-canvas" width="660" height="750" role="img" aria-label="Your critter"></canvas>
+        <div class="portrait-actions">
+            <button type="button" id="portrait-random">Surprise me</button>
+            <button type="button" id="portrait-reset">Start over</button>
+            <button type="button" id="portrait-save">Save picture</button>
+        </div>
+        <p id="portrait-status" class="portrait-status" role="status"></p>
+    </div>
+    <div class="portrait-controls">
+        <div id="portrait-tabs" class="portrait-tabs" role="group" aria-label="Parts"></div>
+        <div id="portrait-options"></div>
+    </div>
+</div>
+<script src="/portrait.js" defer></script>
 {% include snow.html %}

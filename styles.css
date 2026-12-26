@@ -88,3 +88,139 @@ body.shell {
 .audio-toggle:hover {
     opacity: 1;
 }
+
+/* portrait maker (offerings.html) */
+.portrait-maker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px 32px;
+}
+
+.portrait-maker[hidden] {
+    display: none;
+}
+
+.portrait-stage {
+    width: 352px;
+}
+
+.portrait-stage canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 220 / 250;
+}
+
+.portrait-controls {
+    flex: 1 1 340px;
+    max-width: 560px;
+    min-width: 0;
+}
+
+.portrait-actions,
+.portrait-tabs,
+.portrait-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.portrait-actions {
+    margin-top: 12px;
+}
+
+.portrait-status:empty {
+    display: none;
+}
+
+.portrait-maker button {
+    background: black;   /* so falling snow passes behind the labels */
+    color: aliceblue;
+    border: 1px solid aliceblue;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.portrait-maker button:hover,
+.portrait-maker button[aria-pressed="true"] {
+    color: LemonChiffon;
+    border-color: LemonChiffon;
+}
+
+.portrait-maker button:focus-visible,
+.portrait-custom input:focus-visible {
+    outline: 2px solid LemonChiffon;
+    outline-offset: 3px;
+}
+
+.portrait-maker fieldset {
+    border: 0;
+    margin: 20px 0 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.portrait-maker legend {
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+.portrait-maker .portrait-thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 96px;
+    padding: 5px;
+}
+
+.portrait-thumb canvas {
+    display: block;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 4px;
+}
+
+.portrait-maker .portrait-thumb[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px LemonChiffon;
+}
+
+.portrait-maker .portrait-swatch {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+/* gap between the color and the ring, so the ring shows on pale colors too */
+.portrait-maker .portrait-swatch[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px black, 0 0 0 4px LemonChiffon;
+}
+
+.portrait-custom {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.portrait-custom input {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid aliceblue;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* leaves the floating sound button its spot to the right of the portrait */
+@media (max-width: 760px) {
+    .portrait-stage {
+        width: 100%;
+    }
+
+    .portrait-stage canvas {
+        width: min(352px, calc(100% - 124px));
+    }
+}
