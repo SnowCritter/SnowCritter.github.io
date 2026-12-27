@@ -10,6 +10,8 @@
         if (window.top === window.self) {
             var p = location.pathname;
             if (p !== '/' && p !== '/index.html') {
+                // the bounce would hide where the visitor came from; metrics.js reads this
+                try { sessionStorage.setItem('cameFrom', document.referrer); } catch (e) {}
                 location.replace('/#' + p);
             }
         }
