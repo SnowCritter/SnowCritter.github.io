@@ -38,10 +38,6 @@
             { key: 'animalEars', label: 'Animal ears', crop: [40, 14, 148], options: [['none', 'None'], ['cat', 'Cat'], ['raccoon', 'Raccoon']] },
             { key: 'longEars', label: 'Long ears', crop: [5, 50, 200], options: [['none', 'None'], ['drooping', 'Drooping'], ['pointed', 'Pointed'], ['swept', 'Swept']] }
         ] },
-        { name: 'Horns', groups: [
-            { key: 'horns', label: 'Style', crop: [0, 0, 220], options: [['none', 'None'], ['antlers', 'Antlers'], ['bull', 'Bull'], ['ibex', 'Ibex'], ['ram', 'Ram'], ['spiral', 'Spiral']] },
-            { key: 'hornColor', label: 'Color', colors: [['#ffffff', 'White'], ['#e6d3ad', 'Bone'], ['#b08a5e', 'Tan'], ['#7a5a45', 'Brown'], ['#6c6c78', 'Slate'], ['#c96f6f', 'Red'], ['#86b6d6', 'Ice']] }
-        ] },
         { name: 'Backdrop', groups: [
             { key: 'backdrop', label: 'Color', colors: [['#bf9b60', 'Sand'], ['#f0f8ff', 'Snow'], ['#7f9fc0', 'Winter sky'], ['#2b3a55', 'Night'], ['#5f7d63', 'Forest'], ['#a86f7c', 'Rose'], ['#7d6b9e', 'Dusk'], ['#000000', 'Black']] }
         ] }
@@ -51,7 +47,7 @@
     var DEFAULTS = {
         skin: 'peach', texture: 'none', hair: 'fluffy', hairColor: '#6b4029',
         eyes: 'plain', eyeColor: '#ffffff', nose: 'button', mouth: 'satisfied',
-        animalEars: 'raccoon', longEars: 'none', horns: 'none', hornColor: '#ffffff',
+        animalEars: 'raccoon', longEars: 'none',
         backdrop: '#bf9b60'
     };
 
@@ -110,7 +106,6 @@
         if (ears && texture) add(ears + '-far-' + texture);
         add('skin-' + s.skin);
         if (texture) add('texture-' + texture);
-        if (s.horns !== 'none') add('horns-' + s.horns, s.hornColor);
         add('nose-' + s.nose);
         add('eye-outline');
         if (s.eyes === 'mirror') add('eyes-mirror');
